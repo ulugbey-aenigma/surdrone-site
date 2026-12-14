@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drone roof and facade surveys in London | %%BRAND%%</title>
+<meta name="description" content="Close-range drone surveys of roofs and facades in London, reviewed by a civil engineer. A marked-up defect report without the scaffold. Pilot programme now taking enquiries.">
+<!-- Kept out of search results while this is an ad test. Remove the next line when you want the page indexed. -->
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#EEF1F4">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Roof and facade surveys, without the scaffold">
+<meta property="og:description" content="Close-range drone surveys in London, reviewed by a civil engineer. Pilot programme now taking enquiries.">
+<link rel="icon" href="data:image/svg+xml,%%FAVICON%%">
+<style>
+:root{
+  /* Colour: cool drawing paper, navy ink, drawing-line blue for actions, red-orange for annotation pins only */
+  --paper:#EEF1F4;
+  --paper-2:#E2E7ED;
+  --sheet:#FBFCFD;
+  --ink:#0E1A2B;
+  --ink-2:#44546A;
+  --line:#C3CDD8;
+  --blue:#2447F9;
+  --blue-deep:#1A33C7;
+  --pin:#F0441E;
+  /* Type */
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  /* Layout */
+  --wrap:1180px;
+  --gut:clamp(20px,4vw,48px);
+  color-scheme:light;
+}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-style:normal;font-display:swap;src:url(data:font/woff2;base64,%%FONT_bc600%%) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-style:normal;font-display:swap;src:url(data:font/woff2;base64,%%FONT_bc700%%) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:400;font-style:normal;font-display:swap;src:url(data:font/woff2;base64,%%FONT_b400%%) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-style:normal;font-display:swap;src:url(data:font/woff2;base64,%%FONT_b600%%) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-style:normal;font-display:swap;src:url(data:font/woff2;base64,%%FONT_m400%%) format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;font-style:normal;font-display:swap;src:url(data:font/woff2;base64,%%FONT_m500%%) format("woff2")}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.55 var(--body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg{display:block;max-width:100%}
+a{color:var(--blue);text-underline-offset:3px}
+p{margin:0 0 1em}
+h1,h2,h3{margin:0;font-family:var(--display);text-transform:uppercase}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+[id]{scroll-margin-top:24px}
+.wrap{width:min(100% - 2*var(--gut),var(--wrap));margin-inline:auto}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;z-index:50;background:var(--ink);color:#fff;padding:10px 14px}
+.mono{font-family:var(--mono)}
+
+/* Setup notice: only shown while CONFIG is incomplete */
+.setup{background:#FFE14D;color:#14110A;font:500 .8125rem/1.5 var(--mono);padding:10px var(--gut);border-bottom:1.5px solid var(--ink)}
+.setup b{font-weight:500;text-transform:uppercase;letter-spacing:.06em}
+
+/* Header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1.5px solid var(--ink)}
+.brand{display:flex;align-items:center;gap:10px;font:700 1.6rem/1 var(--display);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.brand svg{width:24px;height:24px}
+.brand__tag{font:500 .6875rem/1 var(--mono);letter-spacing:.09em;color:var(--ink-2);padding-left:12px;margin-left:4px;border-left:1px solid var(--ink)}
+.top nav{display:flex;align-items:center;gap:26px}
+.top nav a:not(.btn){font:500 .75rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);text-decoration:none}
+.top nav a:not(.btn):hover{color:var(--blue)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;font:600 1.0625rem/1 var(--body);padding:16px 22px;border:1.5px solid var(--blue);border-radius:2px;text-decoration:none;transition:background-color .15s,border-color .15s}
+.btn:hover{background:var(--blue-deep);border-color:var(--blue-deep)}
+.btn svg{width:18px;height:18px;transition:transform .2s}
+.btn:hover svg{transform:translateX(3px)}
+.btn--sm{padding:11px 16px;font-size:.9375rem}
+.btn--light{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.btn--light:hover{background:#fff;border-color:#fff}
+
+/* Hero */
+.hero{padding:clamp(36px,5.5vw,76px) 0 0;background-image:linear-gradient(to right,rgba(14,26,43,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(14,26,43,.05) 1px,transparent 1px);background-size:28px 28px}
+.hero__grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,76px);align-items:center}
+.eyebrow{display:flex;align-items:center;gap:10px;margin:0;font:500 .75rem/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.eyebrow::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--blue)}
+h1{font-weight:700;font-size:clamp(3rem,6.6vw,5.4rem);line-height:.93;letter-spacing:-.004em;margin:18px 0 22px}
+h1 em{font-style:normal;color:var(--blue)}
+.lede{font-size:clamp(1.0625rem,1.45vw,1.25rem);line-height:1.5;max-width:33em;margin:0}
+.facts{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:9px}
+.facts li{position:relative;padding-left:26px}
+.facts li::before{content:"";position:absolute;left:1px;top:.42em;width:13px;height:7px;border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg)}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:30px}
+.cta__note{font:400 .8125rem/1.4 var(--mono);color:var(--ink-2)}
+.for{margin-top:clamp(36px,5vw,64px);border-top:1.5px solid var(--ink);padding:14px 0;font:500 .6875rem/1.7 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:4px 22px}
+.for b{font-weight:500;color:var(--ink)}
+
+/* Drawing sheet */
+.sheet{background:var(--sheet);border:1.5px solid var(--ink);box-shadow:8px 8px 0 rgba(14,26,43,.1)}
+.sheet__draw{padding:clamp(8px,1.6vw,18px) clamp(8px,1.6vw,18px) 4px}
+.sheet__tb{display:grid;grid-template-columns:.8fr .8fr 2fr;border-top:1.5px solid var(--ink);font:500 .6875rem/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.sheet__tb div{padding:9px 12px}
+.sheet__tb div+div{border-left:1px solid var(--ink)}
+.sheet__tb span{display:block;font-weight:400;font-size:.625rem;color:var(--ink-2);margin-bottom:2px}
+.fig{width:100%;height:auto}
+.fig .k{stroke:var(--ink);fill:none}
+.fig .kf{fill:var(--ink)}
+.fig .wall{fill:var(--sheet);stroke:var(--ink)}
+.fig .wallf{fill:var(--sheet)}
+.fig .glass{fill:var(--paper-2);stroke:var(--ink)}
+.fig .soft{stroke:var(--ink-2)}
+.fig .b{stroke:var(--blue);fill:none}
+.fig .bf{fill:var(--blue)}
+.fig .pin{fill:var(--pin);stroke:var(--sheet)}
+.fig .pk{stroke:var(--pin);fill:none}
+.fig .pinno{font:500 10.5px var(--mono);fill:var(--ink)}
+.fig .lbl{font:400 10px var(--mono);fill:var(--ink-2)}
+.fig .lbl.sm{font-size:8.5px;letter-spacing:.04em}
+
+/* Sections */
+section{padding:clamp(56px,8vw,104px) 0}
+.band{background:var(--paper-2);border-block:1px solid var(--line)}
+.sec-no{display:flex;align-items:center;gap:14px;margin:0;font:500 .75rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.sec-no::after{content:"";flex:1;height:1px;background:var(--line)}
+.band .sec-no::after{background:#B4BFCC}
+h2{font-weight:700;font-size:clamp(2.2rem,4.6vw,3.5rem);line-height:.98;margin:18px 0 14px}
+h3{font-weight:600;font-size:1.5rem;line-height:1.05;letter-spacing:.01em;margin:0 0 10px}
+.sec-lede{max-width:40em;color:var(--ink-2);font-size:1.125rem;margin:0}
+
+/* What we survey */
+.cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:36px;background:var(--sheet);border:1.5px solid var(--ink)}
+.cell{padding:26px 24px 30px}
+.cell+.cell{border-left:1px solid var(--ink)}
+.cell svg{width:64px;height:64px;margin:0 0 18px -4px;color:var(--ink)}
+.cell p{margin:0;font-size:.98rem;color:var(--ink-2)}
+
+/* Process */
+.steps{list-style:none;margin:46px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px;position:relative;counter-reset:s}
+.steps::before{content:"";position:absolute;left:20px;right:20px;top:19px;border-top:2px dashed var(--blue);opacity:.55}
+.steps li{position:relative;padding-top:60px;counter-increment:s}
+.steps li::before{content:"0" counter(s);position:absolute;top:0;left:0;width:40px;height:40px;border-radius:50%;background:var(--paper-2);border:2px solid var(--blue);color:var(--blue);font:500 .8125rem/36px var(--mono);text-align:center}
+.steps p{margin:0;font-size:.98rem;color:var(--ink-2)}
+
+/* Report */
+.report{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(28px,5vw,68px);align-items:start}
+.ticks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:9px}
+.ticks li{position:relative;padding-left:26px}
+.ticks li::before{content:"";position:absolute;left:1px;top:.42em;width:13px;height:7px;border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg)}
+.sched{width:100%;border-collapse:collapse;font-size:.96rem}
+.sched caption{caption-side:top;text-align:left;padding:11px 16px;font:500 .6875rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;border-bottom:1.5px solid var(--ink)}
+.sched th{text-align:left;padding:10px 16px;font:500 .6875rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);border-bottom:1px solid var(--ink)}
+.sched td{padding:14px 16px;vertical-align:top;border-bottom:1px solid var(--line)}
+.sched tbody tr:last-child td{border-bottom:0}
+.sched td:nth-child(2){font-weight:600}
+.badge{display:inline-grid;place-items:center;width:27px;height:27px;border-radius:50%;background:var(--pin);color:var(--ink);font:500 .6875rem/1 var(--mono)}
+.prio{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font:500 .75rem/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.prio::before{content:"";width:9px;height:9px;background:var(--ink-2)}
+.prio--soon::before{background:var(--pin)}
+.prio--inv::before{background:var(--blue)}
+.sheet__note{border-top:1.5px solid var(--ink);padding:9px 16px;font:400 .6875rem/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2)}
+.limits{margin-top:clamp(36px,5vw,60px);display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);background:var(--sheet);border:1.5px solid var(--ink)}
+.limits__k{padding:22px 24px;border-right:1px solid var(--ink);font:500 .75rem/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.limits__v{padding:22px 26px}
+.limits__v p{margin:0;max-width:46em}
+.limits__v p+p{margin-top:.7em;color:var(--ink-2)}
+
+/* Pilot band */
+.pilot{background:var(--ink);color:var(--paper);background-image:linear-gradient(to right,rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.045) 1px,transparent 1px);background-size:28px 28px}
+.pilot .sec-no{color:#9FB0C3}
+.pilot .sec-no::after{background:rgba(255,255,255,.2)}
+.pilot__grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 48px;align-items:end}
+.pilot__grid p{max-width:38em;font-size:1.15rem;color:#CBD5E1;margin:0}
+
+/* Enquiry */
+.enq{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(28px,5vw,68px);align-items:start}
+.enq__side{position:sticky;top:24px}
+.next{list-style:none;margin:26px 0 0;padding:0;counter-reset:n;display:grid;gap:14px;border-top:1.5px solid var(--ink);padding-top:20px}
+.next li{counter-increment:n;display:grid;grid-template-columns:34px 1fr;gap:2px}
+.next li::before{content:"0" counter(n);font:500 .75rem/1.9 var(--mono);color:var(--blue)}
+.small{font-size:.875rem;color:var(--ink-2)}
+.form-card{background:var(--sheet);border:1.5px solid var(--ink);box-shadow:8px 8px 0 rgba(14,26,43,.1)}
+.form-card__bar{display:flex;justify-content:space-between;gap:12px;padding:10px 16px;border-bottom:1.5px solid var(--ink);font:500 .6875rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.form-card__bar span:last-child{color:var(--ink-2)}
+.form-card iframe{display:block;width:100%;height:var(--form-h,clamp(620px,86vh,1500px));border:0;background:#fff}
+.form-alt{padding:clamp(32px,6vw,64px) 24px;text-align:center}
+.form-alt p{max-width:30em;margin:0 auto 22px;color:var(--ink-2)}
+.form-card__foot{border-top:1px solid var(--line);padding:10px 16px;font-size:.8125rem;color:var(--ink-2)}
+
+/* Questions */
+.faq{margin-top:30px;border-top:1.5px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--ink)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:19px 0;font:600 1.125rem/1.3 var(--body)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;font:400 1.5rem/1 var(--mono);color:var(--blue)}
+.faq details[open] summary::after{content:"\2013"}
+.faq p{margin:0 0 22px;max-width:46em;color:var(--ink-2)}
+
+/* Privacy and footer */
+.privacy{padding:clamp(40px,6vw,72px) 0;border-top:1.5px solid var(--ink)}
+.privacy h2{font-size:1.75rem;margin:0 0 20px}
+.privacy dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 48px;font-size:.9rem}
+.privacy dt{font:500 .6875rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-bottom:4px}
+.privacy dd{margin:0}
+.todo,a.todo,footer .todo{background:#FFE14D;color:#14110A;padding:0 4px}
+footer{background:var(--ink);color:#B7C3D2;padding:28px 0 34px;font-size:.875rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 32px}
+footer a{color:#fff}
+.foot-note{display:block;margin-top:6px;font-size:.8125rem;color:#8FA0B4}
+.foot-note[hidden]{display:none}
+footer strong{font:700 1.2rem/1 var(--display);letter-spacing:.07em;text-transform:uppercase;color:#fff}
+
+/* Sticky action bar on phones */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom));background:rgba(238,241,244,.95);border-top:1.5px solid var(--ink)}
+.dock .btn{width:100%;justify-content:center}
+
+/* One load sequence; everything is visible without it */
+@media (prefers-reduced-motion:no-preference){
+  .rise{animation:rise .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*90ms)}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+@media (max-width:1020px){
+  .hero__grid{grid-template-columns:1fr}
+  .hero .sheet{max-width:560px}
+  .cells{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cell:nth-child(3){border-left:0}
+  .cell:nth-child(n+3){border-top:1px solid var(--ink)}
+  .report,.enq{grid-template-columns:1fr}
+  .enq__side{position:static}
+  .top nav a:not(.btn){display:none}
+}
+@media (max-width:860px){
+  .steps{grid-template-columns:1fr;gap:28px}
+  .steps::before{left:19px;right:auto;top:20px;bottom:20px;border-top:0;border-left:2px dashed var(--blue)}
+  .steps li{padding:2px 0 0 62px}
+  .pilot__grid{grid-template-columns:1fr}
+  .limits{grid-template-columns:1fr}
+  .limits__k{border-right:0;border-bottom:1px solid var(--ink)}
+  .privacy dl{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .dock:not([hidden]){display:block}
+  body{padding-bottom:78px}
+  .brand__tag{display:none}
+  .sheet,.form-card{box-shadow:5px 5px 0 rgba(14,26,43,.1)}
+}
+@media (max-width:640px){
+  .cells{grid-template-columns:1fr}
+  .cell+.cell{border-left:0;border-top:1px solid var(--ink)}
+  .sched thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .sched tr{display:grid;grid-template-columns:42px minmax(0,1fr);padding:14px;border-bottom:1px solid var(--line)}
+  .sched tbody tr:last-child{border-bottom:0}
+  .sched td{padding:0;border:0}
+  .sched td:first-child{grid-row:1 / span 3}
+  .sched td:last-child{margin-top:6px}
+  .sheet__tb{grid-template-columns:1fr 1fr}
+  .sheet__tb div:last-child{grid-column:1 / -1;border-left:0;border-top:1px solid var(--ink)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="setup" id="setup" hidden></div>
+
+<header class="wrap top">
+  <a class="brand" href="#main" aria-label="%%BRAND%%, %%TAGLINE_LC%%">
+    %%MARK%%
+    <span data-cfg="brand">%%BRAND%%</span>
+    <span class="brand__tag">%%TAGLINE%% · London</span>
+  </a>
+  <nav aria-label="Page">
+    <a href="#scope">What we survey</a>
+    <a href="#process">How it works</a>
+    <a href="#questions">Questions</a>
+    <a class="btn btn--sm" href="#enquire" data-cta="header">Request a quote</a>
+  </nav>
+</header>
+
+<main id="main">
+
+<div class="hero">
+  <div class="wrap">
+    <div class="hero__grid">
+      <div>
+        <p class="eyebrow rise" style="--i:0">Pilot programme · London · Now taking enquiries</p>
+        <h1 class="rise" style="--i:1">Roof and facade surveys, <em>without the scaffold.</em></h1>
+        <p class="lede rise" style="--i:2">A drone photographs the roof and every elevation at close range. A civil engineer reviews the imagery, and you get a marked-up report showing what is wrong, where it is and what to deal with first.</p>
+        <ul class="facts rise" style="--i:3">
+          <li>No scaffold, cherry picker or rope access for the first look</li>
+          <li>Every observation pinned to the drawing, with photographs</li>
+          <li>Airspace and permissions checked before we quote</li>
+        </ul>
+        <div class="cta rise" style="--i:4">
+          <a class="btn" href="#enquire" data-cta="hero" data-hide-dock>Request a pilot quote <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" stroke-width="2"/></svg></a>
+          <span class="cta__note">Two-minute form. Fixed quote by email.</span>
+        </div>
+      </div>
+      <figure class="sheet rise" style="--i:2;margin:0">
+        <div class="sheet__draw"><!--FIGURE--></div>
+        <figcaption class="sheet__tb">
+          <div><span>Sheet</span>E-01</div>
+          <div><span>Scale</span>NTS</div>
+          <div><span>Status</span>Illustrative example, not a real survey</div>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="for"><b>For</b><span>Managing agents</span><span>Housing associations</span><span>Building owners</span><span>Facilities teams</span><span>Surveyors and engineers</span></p>
+  </div>
+</div>
+
+<section id="scope">
+  <div class="wrap">
+    <p class="sec-no">01 · Scope</p>
+    <h2>What we survey</h2>
+    <p class="sec-lede">The parts of a building that are slow, costly or risky to reach on foot.</p>
+    <div class="cells">
+      <div class="cell">
+        <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 35 28 17l22 18"/><path d="M12 31v17h32V31"/><path d="M36 23.5V15h6v14" /><path d="M8 8h40" stroke="#2447F9" stroke-dasharray="3 4"/><circle cx="30" cy="8" r="2.8" fill="#2447F9" stroke="none"/></svg>
+        <h3>Roofs</h3>
+        <p>Flat and pitched roofs, gutters, flashings, parapets and rooftop plant. Find ponding, splits, slipped tiles and blocked outlets before they turn into leaks.</p>
+      </div>
+      <div class="cell">
+        <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="12" y="8" width="32" height="40"/><path d="M19 15h6v6h-6zM31 15h6v6h-6zM19 27h6v6h-6zM31 27h6v6h-6zM24 48v-8h8v8"/><circle cx="41" cy="25" r="5.5" fill="#F0441E" stroke="#FBFCFD" stroke-width="1.5"/></svg>
+        <h3>Facades and cladding</h3>
+        <p>Brickwork, render, panels, sealant joints and balconies. A dated visual record of cracking, spalling, staining and displaced elements at every level.</p>
+      </div>
+      <div class="cell">
+        <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 48V25L28 11l19 14v23z"/><path d="M20 42c-3-3.5 3-5.5 0-9s3-5.5 0-9M28 42c-3-3.5 3-5.5 0-9s3-5.5 0-9M36 42c-3-3.5 3-5.5 0-9s3-5.5 0-9" stroke="#2447F9" stroke-width="1.8"/></svg>
+        <h3>Thermal imaging</h3>
+        <p>Heat-loss and moisture patterns the eye can’t see. Useful before retrofit work, or when you’re chasing a leak nobody can find.</p>
+      </div>
+      <div class="cell">
+        <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="15" y="6" width="20" height="42"/><path d="M20 12h10M20 18h10M20 24h10M20 30h10M20 36h10M20 42h10" stroke-width="1"/><path d="M45 6v42M42 6h6M42 48h6" stroke-width="1.2"/><path d="M8 21h40" stroke="#2447F9" stroke-dasharray="3 3"/></svg>
+        <h3>18 m and above</h3>
+        <p>For buildings of 18 m or seven storeys and more: high-resolution imagery of the external envelope that your structural and fire specialists can use in safety case work.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="band">
+  <div class="wrap">
+    <p class="sec-no">02 · Process</p>
+    <h2>From enquiry to report</h2>
+    <ol class="steps">
+      <li><h3>Tell us about the building</h3><p>Postcode, height and what you need looked at. We check the airspace and access constraints for the site.</p></li>
+      <li><h3>Get a fixed quote</h3><p>A fixed price and a plan for the flight, including any permissions the site needs. Nothing is booked until you say so.</p></li>
+      <li><h3>Survey day</h3><p>The drone covers the roof and each elevation from close range. Residents and neighbours get notice beforehand.</p></li>
+      <li><h3>Engineer-reviewed report</h3><p>A civil engineer goes through the imagery. You receive the marked-up report and the full image set.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="report">
+  <div class="wrap">
+    <p class="sec-no">03 · Output</p>
+    <div class="report" style="margin-top:18px">
+      <div>
+        <h2 style="margin-top:0">A report you can act on</h2>
+        <p class="sec-lede">Every observation is pinned to the elevation or roof plan, photographed and given a priority. You can brief a contractor, plan a budget or show a board exactly what was found.</p>
+        <ul class="ticks">
+          <li>Marked-up elevations and roof plan</li>
+          <li>Defect schedule with location, photograph, observation and priority</li>
+          <li>The full-resolution image set, dated</li>
+          <li>Reviewed by a civil engineer</li>
+          <li>Thermal layer where you ask for one</li>
+        </ul>
+      </div>
+      <div class="sheet">
+        <table class="sched">
+          <caption>Defect schedule · Sheet E-01</caption>
+          <thead><tr><th scope="col">No.</th><th scope="col">Location</th><th scope="col">Observation</th><th scope="col">Priority</th></tr></thead>
+          <tbody>
+            <tr><td><span class="badge">01</span></td><td>Roof, north-east outlet</td><td>Ponding around a blocked outlet</td><td><span class="prio prio--soon">Act soon</span></td></tr>
+            <tr><td><span class="badge">02</span></td><td>East elevation, level 5</td><td>Cracked render below window cill</td><td><span class="prio">Monitor</span></td></tr>
+            <tr><td><span class="badge">03</span></td><td>East elevation, level 3</td><td>Staining below balcony slab</td><td><span class="prio prio--inv">Investigate</span></td></tr>
+            <tr><td><span class="badge">04</span></td><td>East elevation, level 1</td><td>Leaking downpipe joint</td><td><span class="prio prio--soon">Act soon</span></td></tr>
+          </tbody>
+        </table>
+        <p class="sheet__note" style="margin:0">Illustrative extract. The report format may change during the pilot.</p>
+      </div>
+    </div>
+    <div class="limits">
+      <div class="limits__k">What a drone survey is, and is not</div>
+      <div class="limits__v">
+        <p>It is a close-range visual inspection of the outside of a building. It shows where to look closer and gives your specialists a dated record to work from.</p>
+        <p>It does not replace an EWS1 assessment, a fire risk appraisal of external walls or intrusive investigation, and we don’t sign those off.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pilot">
+  <div class="wrap">
+    <p class="sec-no">04 · Pilot</p>
+    <div class="pilot__grid">
+      <div>
+        <h2>Why a pilot programme</h2>
+        <p><span data-cfg="brand">%%BRAND%%</span> is a new London service. We are starting with a small number of buildings so the report is shaped by the people who will use it. Pilot clients get a fixed quote up front and a direct line to the team doing the work.</p>
+      </div>
+      <a class="btn btn--light" href="#enquire" data-cta="pilot">Request a pilot quote <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" stroke="currentColor" stroke-width="2"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section id="enquire" data-hide-dock>
+  <div class="wrap enq">
+    <div class="enq__side">
+      <p class="sec-no">05 · Enquire</p>
+      <h2>Request a pilot survey quote</h2>
+      <p class="sec-lede">Tell us about the building and we’ll reply by email with a fixed quote. It takes about two minutes.</p>
+      <ol class="next">
+        <li>We check airspace and access for your postcode.</li>
+        <li>You get a fixed quote and proposed dates by email.</li>
+        <li>Nothing is booked, and nothing is owed, until you confirm.</li>
+      </ol>
+      <p class="small" style="margin-top:22px">Your details are used only to reply to this enquiry. <a href="#privacy">Privacy notice</a></p>
+    </div>
+    <div class="form-card">
+      <div class="form-card__bar"><span>Enquiry form</span><span>About 2 min</span></div>
+      <div id="form-slot">
+        <noscript><div class="form-alt"><p>The enquiry form opens on a separate page.</p><a class="btn" href="https://airtable.com/appsHuDtzMaLWnl0h/pagIZRjfeGM1BC3YQ/form">Open the enquiry form</a></div></noscript>
+      </div>
+      <div class="form-card__foot" id="form-foot" hidden>Form not showing? <a data-form-link href="https://airtable.com/appsHuDtzMaLWnl0h/pagIZRjfeGM1BC3YQ/form" target="_blank" rel="noopener">Open it in a new tab</a>.</div>
+    </div>
+  </div>
+</section>
+
+<section id="questions" class="band">
+  <div class="wrap">
+    <p class="sec-no">06 · Questions</p>
+    <h2>Before you ask</h2>
+    <div class="faq">
+      <details><summary>Is it legal to fly a drone over buildings in London?</summary><p>Yes, with the right permissions in place. Flying close to people and buildings needs authorisation from the Civil Aviation Authority, and parts of London also need airspace permission. We check what your site needs before we quote, and no flight goes ahead without the permissions and insurance it requires.</p></details>
+      <details><summary>Does this replace scaffolding or rope access?</summary><p>For a first look, yes. The survey shows the condition of the roof and every elevation without access equipment. Where the imagery shows something that needs hands-on testing or repair, you know exactly where to send people.</p></details>
+      <details><summary>Does it replace an EWS1 form or a fire risk appraisal?</summary><p>No. A drone survey is a visual inspection of the outside of the building. EWS1 forms and fire risk appraisals of external walls have to be completed by suitably qualified fire and facade professionals, often with intrusive checks. Our imagery can support their work. It doesn’t replace it.</p></details>
+      <details><summary>What about residents’ privacy?</summary><p>Flights are planned around the building fabric, not what is behind the windows. Residents get notice before the flight, and people or number plates caught incidentally are blurred before the report is issued.</p></details>
+      <details><summary>How much does it cost?</summary><p>It depends on the height of the building, access and the airspace it sits in. You get a fixed quote before anything is booked.</p></details>
+      <details><summary>Which areas do you cover?</summary><p>Greater London during the pilot. If your building is just outside, send the enquiry anyway and we’ll tell you whether we can help.</p></details>
+      <details><summary>What happens in bad weather?</summary><p>Drones can’t fly safely in rain or strong wind. If the forecast turns, we rebook the flight for the next suitable day.</p></details>
+      <details><summary>When can a survey happen?</summary><p>We’re taking enquiries now and confirm dates with your quote. If we can’t cover your building or your timescale, we’ll tell you straight away.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="privacy" id="privacy">
+  <div class="wrap">
+    <h2>Privacy notice</h2>
+    <dl>
+      <div><dt>Who we are</dt><dd><span data-cfg="legalEntity">%%BRAND%%</span> is the controller of the personal data you send through the enquiry form. Contact: <a data-cfg-mail href="#privacy">email address to be added</a>.</dd></div>
+      <div><dt>What we collect</dt><dd>The details you enter in the form, and which advert or search term brought you to this page.</dd></div>
+      <div><dt>Why we use it</dt><dd>To reply to your enquiry and prepare a quote, which are steps you ask us to take before a contract, and to understand which adverts are useful, which is our legitimate interest.</dd></div>
+      <div><dt>Where it goes</dt><dd>Enquiries are stored with Airtable, our form and database provider, which is based in the United States. We don’t sell your details or share them with anyone else.</dd></div>
+      <div><dt>How long we keep it</dt><dd>If no work follows, we delete your enquiry within <span data-cfg="retention">12 months</span>.</dd></div>
+      <div><dt>Cookies</dt><dd>This page sets no cookies. Visits may be counted with cookieless statistics that don’t identify you.</dd></div>
+      <div><dt>Your rights</dt><dd>You can ask for a copy, a correction or deletion at any time by emailing us. You can also complain to the Information Commissioner’s Office at <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">ico.org.uk</a>.</dd></div>
+    </dl>
+  </div>
+</div>
+
+</main>
+
+<footer data-hide-dock>
+  <div class="wrap">
+    <div><strong data-cfg="brand">%%BRAND%%</strong><br>%%TAGLINE%%, London<span class="foot-note" data-cfg="brandNote">%%BRAND_NOTE%%</span></div>
+    <div>© <span id="year">2026</span> <span data-cfg="legalEntity">%%BRAND%%</span><span id="company-line"></span><br>Drawings on this page are illustrative examples, not real surveys.</div>
+  </div>
+</footer>
+
+<div class="dock" id="dock" hidden><a class="btn" href="#enquire" data-cta="dock">Request a pilot quote</a></div>
+
+<script>
+/* ==================================================================
+   CONFIG: runtime settings. Edit them in src/index.src.html, then run
+   python3 build/build.py. Brand name, mark and tagline live in build/build.py.
+   ================================================================== */
+const CONFIG = {
+  brand: "%%BRAND%%",        // shown in the header, pilot section and footer
+  brandNote: "%%BRAND_NOTE%%",   // small line under the name in the footer; "" hides it
+  legalEntity: "",         // REQUIRED before ads: who runs this page, e.g. "Example Ltd"
+  companyLine: "",         // limited company? e.g. "Registered in England and Wales no. 01234567. Registered office: 1 Example Street, London"
+  contactEmail: "",        // REQUIRED before ads: shown in the privacy notice, e.g. "hello@%%DOMAIN%%" once the domain is yours
+  retention: "12 months",  // how long enquiries are kept if no work follows
+  formUrl: "https://airtable.com/appsHuDtzMaLWnl0h/pagIZRjfeGM1BC3YQ/form",
+  formHeight: { desktop: 0, mobile: 0 },   // 0 = fit the screen and scroll inside; or a height in px so the whole form shows at once
+  variant: "main",         // saved with every enquiry; change it if you test a second version of the page
+  analytics: {
+    cloudflareToken: "",   // Cloudflare Web Analytics token. Leave empty if you switch it on in the Pages dashboard
+    scriptSrc: "",         // or any other cookieless script, e.g. "https://plausible.io/js/script.js"
+    scriptAttrs: {}        // attributes for that script, e.g. { "data-domain": "yourdomain.co.uk" }
+  }
+};
+
+(function () {
+  "use strict";
+  var $$ = function (sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); };
+  var isMobile = window.matchMedia("(max-width: 760px)").matches;
+
+  /* ---- Config into the page ---- */
+  $$('[data-cfg="brand"]').forEach(function (el) { el.textContent = CONFIG.brand; });
+  document.title = document.title.replace("%%BRAND%%", CONFIG.brand);
+  $$('[data-cfg="retention"]').forEach(function (el) { el.textContent = CONFIG.retention; });
+  $$('[data-cfg="brandNote"]').forEach(function (el) { el.textContent = CONFIG.brandNote || ""; el.hidden = !CONFIG.brandNote; });
+  $$('[data-cfg="legalEntity"]').forEach(function (el) {
+    if (CONFIG.legalEntity) { el.textContent = CONFIG.legalEntity; }
+    else { el.textContent = "[legal entity to be added]"; el.className = "todo"; }
+  });
+  $$("[data-cfg-mail]").forEach(function (el) {
+    if (CONFIG.contactEmail) { el.textContent = CONFIG.contactEmail; el.href = "mailto:" + CONFIG.contactEmail; }
+    else { el.className = "todo"; }
+  });
+  if (CONFIG.companyLine) { document.getElementById("company-line").textContent = ". " + CONFIG.companyLine; }
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  var missing = [];
+  if (!CONFIG.legalEntity) missing.push("legalEntity");
+  if (!CONFIG.contactEmail) missing.push("contactEmail");
+  if (missing.length) {
+    var bar = document.getElementById("setup");
+    bar.innerHTML = "<b>Setup incomplete, not ready for ad traffic.</b> Missing in CONFIG: " + missing.join(", ") + ". This bar disappears once they are set.";
+    bar.hidden = false;
+  }
+
+  /* ---- Where did this visitor come from? Saved with the enquiry, nothing is stored in the browser ---- */
+  function attribution() {
+    var q = new URLSearchParams(window.location.search);
+    var clean = function (v, max) { return (v || "").replace(/[;\r\n]+/g, ",").trim().slice(0, max || 90); };
+    var ids = [["gclid", "g", "google"], ["gbraid", "gb", "google"], ["wbraid", "wb", "google"], ["msclkid", "ms", "microsoft"],
+               ["fbclid", "", "meta"], ["li_fat_id", "", "linkedin"], ["ttclid", "", "tiktok"]];
+    var cid = "", inferred = "";
+    for (var i = 0; i < ids.length; i++) {
+      var v = q.get(ids[i][0]);
+      if (v) { inferred = ids[i][2]; if (ids[i][1]) cid = ids[i][1] + ":" + clean(v, 200); break; }
+    }
+    var refHost = "";
+    try { if (document.referrer) refHost = new URL(document.referrer).hostname.replace(/^www\./, ""); } catch (e) {}
+    if (refHost === window.location.hostname.replace(/^www\./, "")) refHost = "";
+    var parts = [
+      ["src", clean(q.get("utm_source")) || inferred || refHost || "direct"],
+      ["med", clean(q.get("utm_medium")) || (inferred ? "cpc" : q.get("utm_source") ? "" : refHost ? "referral" : "none")],
+      ["camp", clean(q.get("utm_campaign"))],
+      ["term", clean(q.get("utm_term"))],
+      ["content", clean(q.get("utm_content"))],
+      ["cid", cid],
+      ["lp", clean(q.get("v"), 20) || CONFIG.variant],
+      ["dev", isMobile ? "mobile" : "desktop"]
+    ];
+    return parts.filter(function (p) { return p[1]; }).map(function (p) { return p[0] + "=" + p[1]; }).join(";");
+  }
+  var reference = attribution();
+  var query = "?prefill_Reference=" + encodeURIComponent(reference) + "&hide_Reference=true";
+  var formLink = CONFIG.formUrl + query;
+  var formEmbed = CONFIG.formUrl.replace("https://airtable.com/", "https://airtable.com/embed/") + query;
+  window.__lp = { reference: reference, formLink: formLink, formEmbed: formEmbed };   // handy when testing
+
+  /* ---- Optional cookieless analytics ---- */
+  function addScript(src, attrs) {
+    var s = document.createElement("script"); s.defer = true; s.src = src;
+    Object.keys(attrs || {}).forEach(function (k) { s.setAttribute(k, attrs[k]); });
+    document.head.appendChild(s);
+  }
+  if (CONFIG.analytics.cloudflareToken) addScript("https://static.cloudflareinsights.com/beacon.min.js", { "data-cf-beacon": JSON.stringify({ token: CONFIG.analytics.cloudflareToken }) });
+  if (CONFIG.analytics.scriptSrc) addScript(CONFIG.analytics.scriptSrc, CONFIG.analytics.scriptAttrs);
+  function track(name, props) {
+    try {
+      if (window.plausible) window.plausible(name, { props: props || {} });
+      if (window.umami && window.umami.track) window.umami.track(name, props || {});
+    } catch (e) {}
+  }
+  $$("[data-cta]").forEach(function (el) {
+    el.addEventListener("click", function () { track("CTA click", { where: el.getAttribute("data-cta") }); });
+  });
+
+  /* ---- Enquiry form: embedded on the live site, a button wherever embedding is blocked ---- */
+  var slot = document.getElementById("form-slot");
+  var foot = document.getElementById("form-foot");
+  $$("[data-form-link]").forEach(function (el) { el.href = formLink; });
+  function linkMode(preview) {
+    slot.innerHTML = '<div class="form-alt"><p>' +
+      (preview ? "Preview mode: on the live site the enquiry form is embedded here. For now it opens in a new tab." : "The enquiry form opens in a new tab.") +
+      '</p><a class="btn" id="form-open" target="_blank" rel="noopener">Open the enquiry form</a></div>';
+    var a = document.getElementById("form-open");
+    a.href = formLink;
+    a.addEventListener("click", function () { track("Form opened", { mode: "link" }); });
+    foot.hidden = true;
+  }
+  var framed = (function () { try { return window.self !== window.top; } catch (e) { return true; } })();
+  if (framed) {
+    linkMode(true);
+  } else {
+    var fixedHeight = isMobile ? CONFIG.formHeight.mobile : CONFIG.formHeight.desktop;
+    if (fixedHeight > 0) document.documentElement.style.setProperty("--form-h", fixedHeight + "px");
+    var frame = document.createElement("iframe");
+    frame.title = "Enquiry form";
+    frame.loading = "lazy";
+    frame.src = formEmbed;
+    slot.appendChild(frame);
+    foot.hidden = false;
+    document.addEventListener("securitypolicyviolation", function (e) {
+      if (/airtable/.test(e.blockedURI || "")) linkMode(false);
+    });
+  }
+
+  if ("IntersectionObserver" in window) {
+    /* Count how many visitors reach the form */
+    var sawForm = false;
+    new IntersectionObserver(function (entries, io) {
+      entries.forEach(function (en) { if (en.isIntersecting && !sawForm) { sawForm = true; track("Form in view"); io.disconnect(); } });
+    }, { threshold: 0.2 }).observe(slot);
+
+    /* Phone action bar: hidden while the hero button, the form or the footer is on screen */
+    var dock = document.getElementById("dock");
+    var onScreen = new Map();
+    var dockIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { onScreen.set(en.target, en.isIntersecting); });
+      var any = false; onScreen.forEach(function (v) { if (v) any = true; });
+      dock.hidden = any;
+    }, { threshold: 0.01 });
+    $$("[data-hide-dock]").forEach(function (el) { dockIO.observe(el); });
+  }
+
+  /* ---- Hero drawing: plays once when it is on screen; shown finished if motion is reduced ---- */
+  var fig = document.getElementById("fig");
+  if (fig && fig.pauseAnimations) {
+    try {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        fig.setCurrentTime(30); fig.pauseAnimations();
+      } else if ("IntersectionObserver" in window) {
+        fig.pauseAnimations(); fig.setCurrentTime(0);
+        new IntersectionObserver(function (entries, io) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) { fig.setCurrentTime(0); fig.unpauseAnimations(); io.disconnect(); }
+          });
+        }, { threshold: 0.35 }).observe(fig);
+      }
+    } catch (e) {}
+  }
+})();
+</script>
+</body>
+</html>

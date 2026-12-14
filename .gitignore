@@ -1,0 +1,16 @@
+# output of build/check.py
+.checks/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# editors and operating systems
+.DS_Store
+.idea/
+.vscode/
+
+# never commit secrets
+.env
+.env.*
